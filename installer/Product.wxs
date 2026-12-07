@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- WiX 3.11 source for CWSL_7RadioSpectrum.msi  Version 1.1.22  2026-10-09 -->
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product Id="*" Name="CWSL 7-Radio Spectrum" Language="1033" Version="1.1.22.0"
+           Manufacturer="G0TTV" UpgradeCode="B7E31C4A-8F12-4D9E-9A44-6C2F0E91D5B8">
+    <Package Description="192 kHz DX12 spectrum viewer for CWSL_Tee / Skimmer Server"
+             InstallerVersion="200" Compressed="yes" InstallScope="perMachine" Platform="x86" />
+    <MajorUpgrade DowngradeErrorMessage="A newer version of CWSL 7-Radio Spectrum is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+    <UIRef Id="WixUI_Minimal" />
+    <WixVariable Id="WixUILicenseRtf" Value="License.rtf" />
+    <Feature Id="MainFeature" Title="CWSL 7-Radio Spectrum" Level="1">
+      <ComponentGroupRef Id="AppFiles" />
+      <ComponentRef Id="StartMenuShortcut" />
+    </Feature>
+  </Product>
+  <Fragment>
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="ProgramFilesFolder">
+        <Directory Id="INSTALLFOLDER" Name="CWSL 7-Radio Spectrum" />
+      </Directory>
+      <Directory Id="ProgramMenuFolder">
+        <Directory Id="ApplicationProgramsFolder" Name="CWSL 7-Radio Spectrum" />
+      </Directory>
+    </Directory>
+  </Fragment>
+  <Fragment>
+    <ComponentGroup Id="AppFiles" Directory="INSTALLFOLDER">
+      <Component Id="MainExe" Guid="C1A92F70-4B33-4E17-9C5A-71D0E4B8A301">
+        <File Id="AppExe" Source="..\bin\Win32\Release\CWSL_7RadioSpectrum.exe" KeyPath="yes" Checksum="yes" />
+      </Component>
+    </ComponentGroup>
+    <Component Id="StartMenuShortcut" Directory="ApplicationProgramsFolder" Guid="C1A92F70-4B33-4E17-9C5A-71D0E4B8A302">
+      <Shortcut Id="StartMenuApp" Name="CWSL 7-Radio Spectrum" Description="CWSL_Tee 192 kHz DX12 spectrum viewer"
+                Target="[INSTALLFOLDER]CWSL_7RadioSpectrum.exe" WorkingDirectory="INSTALLFOLDER" />
+      <RemoveFolder Id="RemoveAppMenu" On="uninstall" />
+      <RegistryValue Root="HKCU" Key="Software\G0TTV\CWSL7RadioSpectrum" Name="installed" Type="integer" Value="1" KeyPath="yes" />
+    </Component>
+  </Fragment>
+</Wix>

@@ -1,0 +1,4 @@
+Specktrom
+Version: 1.1.22
+Date: 2026-10-09
+By M Benton, G0TTV
