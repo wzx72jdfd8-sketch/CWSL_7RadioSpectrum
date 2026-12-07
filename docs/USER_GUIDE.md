@@ -1,6 +1,6 @@
 # CWSL 7-Radio Spectrum - User guide
 
-By M Benton, G0TTV. Applies to source version 1.1.22. The downloadable `.exe.zip` in this repository is still version 1.0, which has none of the 1.1.x features in sections 4 to 6.
+By M Benton, G0TTV. Applies to source version 1.1.22. Download 1.1.22 from the [v1.1.22 release](https://github.com/wzx72jdfd8-sketch/CWSL_7RadioSpectrum/releases/tag/v1.1.22). The older `.exe.zip` in the repository is version 1.0, which has none of the 1.1.x features in sections 4 to 6.
 
 ## 1. How it works
 
@@ -90,7 +90,7 @@ The `.exe` is not code-signed. Choose More info, then Run anyway, only if you tr
 
 ## 8. Limits
 
-- The only published binary is 1.0. Build 1.1.22 from the source in `src/`.
+- The 1.1.22 download is 64-bit only and unsigned. You can also build it from the source in `src/`.
 - Tested with Skimmer Server and CWSL_Tee, not with standalone CW Skimmer.
 - No settings file. Command-line options are `--simulate` and `--sm <n>`.
 - No licence file yet. All rights reserved by the author until one is added.

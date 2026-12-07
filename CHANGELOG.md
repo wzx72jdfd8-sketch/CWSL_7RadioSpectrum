@@ -1,7 +1,7 @@
 # Changelog
 
-## 1.1.22 - 2026-10-09 (source only)
-Source for the 1.1.x series is now published in this repository (`src/`, solution and project files, WiX installer sample). No 1.1.22 binary is attached yet; the downloadable `.exe.zip` is still 1.0.
+## 1.1.22 - 2026-10-09
+Source for the 1.1.x series is now published in this repository (`src/`, solution and project files, WiX installer sample). The x64 build, `CWSL_7RadioSpectrum_v1.1.22_x64.zip`, is attached to the [v1.1.22 release](https://github.com/wzx72jdfd8-sketch/CWSL_7RadioSpectrum/releases/tag/v1.1.22) and was built by GitHub Actions from this source. The older `CWSL_7RadioSpectrum.exe.zip` in the repository is 1.0.
 
 Per-release notes for 1.1.0 to 1.1.21 were not kept, so the list below is what the 1.1.22 source contains compared with 1.0, not a version-by-version history.
 

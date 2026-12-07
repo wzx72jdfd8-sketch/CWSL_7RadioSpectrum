@@ -6,8 +6,8 @@ Author: **M Benton, G0TTV**.
 
 | | |
 |---|---|
-| Current source version | **1.1.22** (9 October 2026), in [`src/`](src) |
-| Download | **1.0 only** (first public build, 9 September 2026): [`CWSL_7RadioSpectrum.exe.zip`](https://github.com/wzx72jdfd8-sketch/CWSL_7RadioSpectrum/raw/main/CWSL_7RadioSpectrum.exe.zip). A 1.1.22 binary is coming; until then build 1.1.22 from source. |
+| Current version | **1.1.22** (9 October 2026), source in [`src/`](src) |
+| Download | **1.1.22 (x64)**: [`CWSL_7RadioSpectrum_v1.1.22_x64.zip`](https://github.com/wzx72jdfd8-sketch/CWSL_7RadioSpectrum/releases/download/v1.1.22/CWSL_7RadioSpectrum_v1.1.22_x64.zip) from the [v1.1.22 release](https://github.com/wzx72jdfd8-sketch/CWSL_7RadioSpectrum/releases/tag/v1.1.22). The old **1.0** build (32-bit, 9 September 2026) is still here as [`CWSL_7RadioSpectrum.exe.zip`](https://github.com/wzx72jdfd8-sketch/CWSL_7RadioSpectrum/raw/main/CWSL_7RadioSpectrum.exe.zip). |
 | Platform | Windows 10 or 11 with DirectX 12 (1.1.x) |
 | Input | CWSL_Tee shared-memory rings `CWSL0Band` to `CWSL6Band` at 192 kHz |
 | Build | Visual Studio, open `CWSL_7RadioSpectrum.sln` (Release, x64 preferred) |
@@ -28,7 +28,11 @@ It does not control the radios, change Skimmer Server's settings or transmit.
 
 CWSL and CW Skimmer are by Alex Shovkoplyas VE3NEA / Afreet Software and are not part of this repository.
 
-## Build and run 1.1.22
+## Run or build 1.1.22
+
+To run it, download the zip above, unzip it and run `CWSL_7RadioSpectrum.exe` (use `--simulate` to try it without CWSL). The release is built from this source by GitHub Actions (`.github/workflows/release.yml`).
+
+To build it yourself:
 
 1. Open `CWSL_7RadioSpectrum.sln` in Visual Studio and build **Release | x64**.
 2. Start Skimmer Server first and enable the slices you want at 192 kHz.
@@ -70,7 +74,7 @@ There are none. No config file and no registry settings. Command-line options: `
 
 ## Known limitations
 
-- The only downloadable binary is still 1.0 (32-bit, no DirectX 12, no USB monitor). The 1.1.22 source is here but no 1.1.22 binary is published yet.
+- The 1.1.22 download is 64-bit only and unsigned. The older 1.0 download is 32-bit with no DirectX 12 and no USB monitor.
 - The per-version history between 1.0 and 1.1.22 was not recorded. See the [changelog](CHANGELOG.md).
 - Not tested with the standalone CW Skimmer (non-Server), only Skimmer Server.
 - No licence file is included yet. All rights reserved by the author until one is added.
@@ -78,7 +82,7 @@ There are none. No config file and no registry settings. Command-line options: `
 
 ## Version and changelog
 
-Source: **1.1.22**. Binary download: **1.0**. See [CHANGELOG.md](CHANGELOG.md).
+Current: **1.1.22**. See [CHANGELOG.md](CHANGELOG.md).
 
 ## Credits
 
