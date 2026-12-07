@@ -66,4 +66,4 @@ The `.exe` is not code-signed. Choose More info, then Run anyway, only if you tr
 
 ## 7. Credits
 
-M Benton, G0TTV (with Grok). CWSL, CWSL_Tee and CW Skimmer are by VE3NEA / Afreet Software.
+M Benton, G0TTV. CWSL, CWSL_Tee and CW Skimmer are by VE3NEA / Afreet Software.

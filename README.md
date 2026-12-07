@@ -2,7 +2,7 @@
 
 A small Windows viewer that shows the live spectrum of up to **seven receivers at once**, read from the **192 kHz CWSL_Tee** rings that **CW Skimmer Server** (SkimSrv) publishes.
 
-Author: **M Benton, G0TTV** (with Grok).
+Author: **M Benton, G0TTV**.
 
 | | |
 |---|---|
@@ -73,6 +73,6 @@ Current: **1.0**. See [CHANGELOG.md](CHANGELOG.md).
 
 ## Credits
 
-Written by **M Benton, G0TTV**, with Grok. CWSL / CWSL_Tee and CW Skimmer by VE3NEA (Afreet Software).
+Written by **M Benton, G0TTV**. CWSL / CWSL_Tee and CW Skimmer by VE3NEA (Afreet Software).
 
 73 de G0TTV
