@@ -1,75 +1,84 @@
 # CWSL 7-Radio Spectrum
 
-A small Windows viewer that shows the live spectrum of up to **seven receivers at once**, read from the **192 kHz CWSL_Tee** rings that **CW Skimmer Server** (SkimSrv) publishes.
+A Windows viewer that shows the live spectrum and waterfall of up to **seven receivers at once**, read from the **192 kHz CWSL_Tee** rings that **CW Skimmer Server** (SkimSrv) publishes. Version 1.1.x adds a 3D view, mode zoom buttons and a USB speaker monitor.
 
 Author: **M Benton, G0TTV**.
 
 | | |
 |---|---|
-| Current version | **1.0** (first public build, 9 September 2026) |
-| Platform | Windows, 32-bit (x86) executable (also runs on 64-bit Windows) |
+| Current source version | **1.1.22** (9 October 2026), in [`src/`](src) |
+| Download | **1.0 only** (first public build, 9 September 2026): [`CWSL_7RadioSpectrum.exe.zip`](https://github.com/wzx72jdfd8-sketch/CWSL_7RadioSpectrum/raw/main/CWSL_7RadioSpectrum.exe.zip). A 1.1.22 binary is coming; until then build 1.1.22 from source. |
+| Platform | Windows 10 or 11 with DirectX 12 (1.1.x) |
 | Input | CWSL_Tee shared-memory rings `CWSL0Band` to `CWSL6Band` at 192 kHz |
-| Download | [`CWSL_7RadioSpectrum.exe.zip`](https://github.com/wzx72jdfd8-sketch/CWSL_7RadioSpectrum/raw/main/CWSL_7RadioSpectrum.exe.zip) |
+| Build | Visual Studio, open `CWSL_7RadioSpectrum.sln` (Release, x64 preferred) |
 | Docs | [User guide](docs/USER_GUIDE.md), [Changelog](CHANGELOG.md) |
 
 ## What it is
 
-If you run several SDR receivers through CWSL and Skimmer Server, each one is published as a CWSL_Tee "band" ring. This viewer opens the rings read-only and draws one spectrum per receiver (RX0 to RX6) in a single window. Each row is labelled with the receiver number, its local-oscillator (LO) frequency in MHz and its span in kHz. It is a quick way to see what all seven receivers are hearing without opening seven separate tools.
+If you run several SDR receivers through CWSL and Skimmer Server, each one is published as a CWSL_Tee "band" ring. This viewer opens the rings read-only and draws one pane per receiver (RX0 to RX6) in a single window. Each pane header shows the receiver number, its local-oscillator (LO) frequency in MHz and its state. It is a quick way to see what all seven receivers are hearing without opening seven separate tools.
 
-It only reads. It does not control the radios, change Skimmer Server's settings or transmit.
+It does not control the radios, change Skimmer Server's settings or transmit.
 
 ## What you need
 
 - Windows with **CW Skimmer Server** (Afreet SkimSrv) installed and running.
 - **CWSL_Tee** installed in the Skimmer Server folder (`CWSL_Tee.dll` and `CWSL_Tee.cfg`), selected as the Skimmer's source, so that it publishes the rings.
 - Skimmer Server set to **192 kHz** sample rate, with the receiver slices you want enabled.
-- Nothing else to install. It is a single `.exe`.
+- To build 1.1.22: Visual Studio with the C++ desktop workload and the Windows SDK (it links `d3d12`, `dxgi` and `d3dcompiler`).
 
 CWSL and CW Skimmer are by Alex Shovkoplyas VE3NEA / Afreet Software and are not part of this repository.
 
-## Install
+## Build and run 1.1.22
 
-1. Download `CWSL_7RadioSpectrum.exe.zip` from the link above.
-2. Unzip it anywhere (for example `C:\Radio\CWSL_7RadioSpectrum\`).
-3. Run `CWSL_7RadioSpectrum.exe`. No installer, no registry entries.
+1. Open `CWSL_7RadioSpectrum.sln` in Visual Studio and build **Release | x64**.
+2. Start Skimmer Server first and enable the slices you want at 192 kHz.
+3. Run `CWSL_7RadioSpectrum.exe`. The title reads `Specktrom v1.1.22`.
 
-Windows SmartScreen may warn about an unsigned program from an unknown publisher. The executable is not code-signed. Only run it if you trust where you got it.
+```
+CWSL_7RadioSpectrum.exe             live, Skimmer Server ring set 0
+CWSL_7RadioSpectrum.exe --sm 1      live, second ring set (CWSL_Tee1)
+CWSL_7RadioSpectrum.exe --simulate  offline demo, no Skimmer Server needed
+```
 
-## Use
+In live mode the title is `Specktrom v1.1.22`, with `Tee <n>` added when `--sm <n>` is used. The demo shows `SIMULATE`. Use it to check the program runs on your PC.
 
-1. Start Skimmer Server first and enable the receivers (slices) you want at 192 kHz.
-2. Run `CWSL_7RadioSpectrum.exe` with no arguments for live mode.
-3. The window title reads `CWSL#Band @ 192 kHz (CWSL_Tee)` when it is connected to live rings.
+## Using 1.1.22 (short version)
 
-**Offline demo:** run `CWSL_7RadioSpectrum.exe --simulate`. It draws simulated 192 kHz data, with no Skimmer Server needed. The title shows `SIMULATE 192 kHz`. Use it to check the program runs on your PC.
+- **2D | 3D** button (or `3`, `V`, Space) switches between spectrum plus waterfall and a 3D surface.
+- **WSPR / FT2 / FT4 / FT8 3 kHz** buttons (keys `1`, `2`, `4`, `8`) zoom each pane to a 3 kHz window at that mode's frequency for the band, and start the USB monitor there. **Reset zoom** (`0` or `R`) goes back to the full 192 kHz.
+- **+ / -** buttons (also `+`/`-` keys, or Ctrl + mouse wheel) halve or double the zoom span.
+- Double-click a pane to show that receiver full-window. Double-click or Esc to go back.
+- **Right-click** a frequency to listen to it on the default Windows speaker (USB, 12 kHz audio). Right-click the same spot again, press `S`, or press Esc to stop. While listening, the mouse wheel or left/right arrows fine-tune (10 Hz per notch, Shift for 50 Hz), you can drag the dial marker, `L` toggles the sideband and `A` (or the AGC button) toggles AGC.
 
-See the [user guide](docs/USER_GUIDE.md) for more.
+The speaker monitor is receive only. See the [user guide](docs/USER_GUIDE.md) for more.
 
 ## Settings
 
-There are none. The program has no config file, no menus of options and no registry settings. The one command-line option is `--simulate`.
+There are none. No config file and no registry settings. Command-line options: `--simulate` and `--sm <n>`.
 
 ## Troubleshooting
 
 | Symptom | Likely cause and fix |
 |---|---|
-| Message "No CWSL_Tee rings open. Enable band slices in Skimmer Server (192 kHz), or run with --simulate." and title shows `NO CWSL_Tee` | Skimmer Server is not running, CWSL_Tee is not selected as its source, or no slices are enabled. Start SkimSrv first, then re-run the viewer. |
-| Some rows are blank | Those receivers are not enabled in Skimmer Server. Enable more slices. |
+| Message "No CWSL_Tee rings open. Enable 192 kHz slices in Skimmer Server, or run --simulate." | Skimmer Server is not running, CWSL_Tee is not selected as its source, or no slices are enabled. Start SkimSrv first, then re-run the viewer. |
+| Some panes are blank | Those receivers are not enabled in Skimmer Server. Enable more slices. |
 | Spans show less than 192 kHz | Skimmer is running at 96 or 48 kHz. Set it to 192 kHz. |
 | Nothing updates | Skimmer Server stopped or was restarted. Close and re-run the viewer. |
-| SmartScreen warning | The exe is unsigned. See Install. |
+| "DirectX 12 init failed" | 1.1.x needs Windows 10 or 11 with a DirectX 12 graphics driver. |
+| SmartScreen warning | The exe is unsigned. Only run it if you trust where you got it. |
 | Works with `--simulate` but not live | The viewer is fine. The problem is on the CWSL_Tee / Skimmer Server side. |
 
 ## Known limitations
 
-- 32-bit executable. The source is not published in this repository, only the built `.exe`.
-- No version number is shown inside the program. The version above is the repository release.
-- Not tested with the standalone CW Skimmer (non-Server), only Skimmer Server is documented here.
+- The only downloadable binary is still 1.0 (32-bit, no DirectX 12, no USB monitor). The 1.1.22 source is here but no 1.1.22 binary is published yet.
+- The per-version history between 1.0 and 1.1.22 was not recorded. See the [changelog](CHANGELOG.md).
+- Not tested with the standalone CW Skimmer (non-Server), only Skimmer Server.
 - No licence file is included yet. All rights reserved by the author until one is added.
+- `installer/Product.wxs` is a WiX 3 sample that packages a 32-bit build. It is not part of the normal build.
 
 ## Version and changelog
 
-Current: **1.0**. See [CHANGELOG.md](CHANGELOG.md).
+Source: **1.1.22**. Binary download: **1.0**. See [CHANGELOG.md](CHANGELOG.md).
 
 ## Credits
 
