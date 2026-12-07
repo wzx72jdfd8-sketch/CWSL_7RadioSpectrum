@@ -1,0 +1,93 @@
+name: release
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    tags:
+      - 'v*'
+    paths:
+      - '.github/workflows/release.yml'
+permissions:
+  contents: write
+env:
+  VERSION: 1.1.22
+  TAG: v1.1.22
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check whether the release already exists
+        id: existing
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view $env:TAG --repo $env:GITHUB_REPOSITORY *> $null
+          if ($LASTEXITCODE -eq 0) { "exists=true" >> $env:GITHUB_OUTPUT } else { "exists=false" >> $env:GITHUB_OUTPUT }
+          $global:LASTEXITCODE = 0
+
+      - uses: microsoft/setup-msbuild@v2
+
+      - name: Drop the debug-info path from the linked exe (CI copy only)
+        shell: pwsh
+        run: |
+          $p = 'CWSL_7RadioSpectrum.vcxproj'
+          $t = [IO.File]::ReadAllText($p)
+          $t = $t.Replace('<SubSystem>Windows</SubSystem>', '<SubSystem>Windows</SubSystem><GenerateDebugInformation>false</GenerateDebugInformation><AdditionalOptions>/PDBALTPATH:%_PDB% %(AdditionalOptions)</AdditionalOptions>')
+          [IO.File]::WriteAllText($p, $t)
+
+      - name: Build Release x64
+        run: msbuild CWSL_7RadioSpectrum.vcxproj /p:Configuration=Release /p:Platform=x64 /m /nologo
+
+      - name: Strings check
+        shell: pwsh
+        run: |
+          $exe = 'bin\x64\Release\CWSL_7RadioSpectrum.exe'
+          $b = [IO.File]::ReadAllBytes($exe)
+          $ascii = [Text.Encoding]::ASCII.GetString($b)
+          $utf16 = [Text.Encoding]::Unicode.GetString($b)
+          $bad = @()
+          foreach ($k in ('Gr'+'ok'),('N1'+'50'),'iGPU','C:\src','Users','MBenton',('Hor'+'atio'),('Ham'+'star'),'.pdb') {
+            if ($ascii.IndexOf($k, [StringComparison]::OrdinalIgnoreCase) -ge 0 -or $utf16.IndexOf($k, [StringComparison]::OrdinalIgnoreCase) -ge 0) { $bad += $k }
+          }
+          if ($utf16.IndexOf("Specktrom v$env:VERSION") -lt 0) { throw "Title string Specktrom v$env:VERSION not found" }
+          if ($bad.Count -gt 0) { throw ('Private strings found: ' + ($bad -join ', ')) }
+          'Strings check passed'
+
+      - name: Package
+        id: pkg
+        shell: pwsh
+        run: |
+          $zip = "CWSL_7RadioSpectrum_v${env:VERSION}_x64.zip"
+          New-Item -ItemType Directory -Force pkg | Out-Null
+          Copy-Item bin\x64\Release\CWSL_7RadioSpectrum.exe pkg\
+          Copy-Item README.md pkg\
+          Compress-Archive -Path pkg\* -DestinationPath $zip -Force
+          $sha = (Get-FileHash $zip -Algorithm SHA256).Hash
+          $exesha = (Get-FileHash pkg\CWSL_7RadioSpectrum.exe -Algorithm SHA256).Hash
+          "zip=$zip" >> $env:GITHUB_OUTPUT
+          "sha=$sha" >> $env:GITHUB_OUTPUT
+          "$sha  $zip"
+          "exe sha256: $exesha"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CWSL_7RadioSpectrum_v1.1.22_x64
+          path: ${{ steps.pkg.outputs.zip }}
+
+      - name: Create release
+        if: steps.existing.outputs.exists == 'false'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ env.TAG }}
+          target_commitish: ${{ github.sha }}
+          name: Specktrom v1.1.22 (x64)
+          files: ${{ steps.pkg.outputs.zip }}
+          fail_on_unmatched_files: true
+          body: |
+            Clean x64 Windows build of Specktrom (CWSL 7-radio spectrum viewer) 1.1.22. Needs Windows 10/11 with DirectX 12. Unzip and run CWSL_7RadioSpectrum.exe; use --simulate to try it without CWSL.
+
+            SHA-256 of ${{ steps.pkg.outputs.zip }}: `${{ steps.pkg.outputs.sha }}`
